@@ -10,7 +10,6 @@ export const relations = defineRelations({ users, posts, profile }, (r) => ({
     profile: r.one.profile({
       from: r.users.id,
       to: r.profile.userId,
-      optional: false,
     }),
   },
 
@@ -26,6 +25,7 @@ export const relations = defineRelations({ users, posts, profile }, (r) => ({
     user: r.one.users ({
       from: r.profile.userId,
       to: r.users.id,
+      optional: false,
     }),
   },
 }));
