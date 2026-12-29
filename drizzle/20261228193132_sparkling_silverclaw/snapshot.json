@@ -1,0 +1,72 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f095f21b-5ad0-481a-9141-ba338ac65b7a",
+  "prevIds": [
+    "37c6863d-84b6-4c31-87f2-3f1c8761f047"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "profile",
+        "userId"
+      ],
+      "writes": [
+        "s|colprop|public.profile.userId.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.profile",
+        "n|sch|public",
+        "n|col|public.profile.userId"
+      ],
+      "sqlHash": "1ff7089ae3c9622d"
+    },
+    {
+      "statementType": "add_unique",
+      "statementTarget": [
+        "table",
+        "public",
+        "profile"
+      ],
+      "writes": [
+        "s|uq|public.profile.profile_userId_key",
+        "n|uq|public.profile.profile_userId_key",
+        "e|uq|public.profile.profile_userId_key",
+        "n|con|public.profile.profile_userId_key",
+        "n|rel|public.profile_userId_key"
+      ],
+      "reads": [
+        "n|tbl|public.profile",
+        "n|sch|public",
+        "n|col|public.profile.userId"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "profile",
+        "name": "profile_userId_key",
+        "nameExplicit": false,
+        "columns": [
+          "userId"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"profile\",\"userId\"]",
+      "set": {
+        "notNull": true
+      }
+    }
+  ]
+}
