@@ -1,9 +1,9 @@
-import { integer, pgTable, serial, smallint, varchar } from 'drizzle-orm/pg-core';
+import { integer, pgTable, serial, varchar } from 'drizzle-orm/pg-core';
 import { users } from './userSchema.js';
 
 export const profile = pgTable("profile", {
   id: serial('id').primaryKey(),
-  age: smallint('age').notNull(),
+  age: integer('age').notNull(),
   biography: varchar('biography').notNull(),
   userId: integer('userId').notNull().unique()
     .references(() => users.id)
