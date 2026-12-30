@@ -1,4 +1,4 @@
-import { integer, pgTable, serial, smallint, varchar } from 'drizzle-orm/pg-core';
+import { integer, pgTable, serial, varchar } from 'drizzle-orm/pg-core';
 import { users } from './userSchema.js';
 
 export const profile = pgTable("profile", {

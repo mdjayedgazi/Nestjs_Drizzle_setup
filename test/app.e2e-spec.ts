@@ -32,6 +32,13 @@ describe('UsersController (e2e)', () => {
     }
   });
 
+  it('does not expose the insecure profile creation route', async () => {
+    await request(app.getHttpServer())
+      .post('/api/users/profile')
+      .send({ userId: 20, age: 30, biography: 'Hello' })
+      .expect(404);
+  });
+
   afterEach(async () => {
     await app.close();
   });
